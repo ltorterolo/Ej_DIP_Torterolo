@@ -9,7 +9,7 @@ using System.Collections.Generic;
 
 namespace Full_GRASP_And_SOLID
 {
-    public class Recipe
+    public class Recipe : IGetPrintContent
     {
         // Cambiado por OCP
         private IList<BaseStep> steps = new List<BaseStep>();
@@ -36,16 +36,16 @@ namespace Full_GRASP_And_SOLID
         }
 
         // Agregado por SRP
-        public string GetTextToPrint()
+        public string GetRecipe()
         {
-            string result = $"Receta de {this.FinalProduct.Description}:\n";
+            string result = $"Receta de {FinalProduct.Description}:\n";
             foreach (BaseStep step in this.steps)
             {
-                result = result + step.GetTextToPrint() + "\n";
+                result += step.GetTextToPrint() + "\n";
             }
 
             // Agregado por Expert
-            result = result + $"Costo de producción: {this.GetProductionCost()}";
+            result += $"Costo de producción: {GetProductionCost()}";
 
             return result;
         }
@@ -55,9 +55,9 @@ namespace Full_GRASP_And_SOLID
         {
             double result = 0;
 
-            foreach (BaseStep step in this.steps)
+            foreach (BaseStep step in steps)
             {
-                result = result + step.GetStepCost();
+                result += step.GetStepCost();
             }
 
             return result;
